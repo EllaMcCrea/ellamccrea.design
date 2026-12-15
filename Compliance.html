@@ -33,8 +33,8 @@
 	<main class="container">
       	<section class="row background">
       		<h2 class="colXs12 colMd10 colMdOffset1">Project Background</h2>
-      		<p class="colXs12 colMd10 colMdOffset1">Validus, a leading trade surveillance platform, empowers compliance officers to monitor and enforce regulations against market manipulation. It supports trading desks, enhances compliance teams' capabilities, and streamlines audit functions with real-time monitoring and customizable reporting. Catering to a wide range of clients, including exchanges, banks, and broker-dealers across various asset classes&mdash;equities, options, futures, and digital assets&mdash;Validus plays a critical role in maintaining the safety and integrity of financial markets.</p>
-			<p class="colXs12 colMd10 colMdOffset1">With the financial landscape rapidly evolving, Validus faced increased competition from rivals offering more modern solutions. The platform, burdened by 15 years of accumulated design and technical debt while reliant on an outdated, non-standard frontend code (dojo), struggled to keep pace with market demands. This legacy architecture not only made maintenance significantly difficult but also presented a major hurdle in hiring new developers, as finding individuals with Dojo expertise was virtually impossible, requiring substantial training for anyone joining the team. Moreover, a transition to Angular promised a tenfold reduction in code volume for similar features, boosting both scalability and maintainability.</p>
+      		<p class="colXs12 colMd10 colMdOffset1">Validus, a trade surveillance platform, helps compliance teams at 145+ exchanges, banks, and broker-dealers spot market manipulation across equities, options, futures, and crypto. Analysts use it to investigate alerts by working through dense order and market data.</p>
+			<p class="colXs12 colMd10 colMdOffset1">Validus was falling behind competitors with more modern tools. Its front end ran on Dojo, an outdated framework, and carried 15 years of design and technical debt. That made it slow to maintain and hard to staff: few developers knew Dojo, so every new hire needed extensive training. Moving to Angular promised about ten times less code for the same features, making the app easier to scale and maintain.</p>
       	</section>
       	<section class="row text-center goal">
       		<h3 class="colXs12 colMd8 colMdOffset2">Our Goal:</h3>
@@ -70,7 +70,7 @@
       		<h3 class="colXs12">Strategy (building the right thing)</h3>
       		<div class="grid colXs12">
 	      		<p>Despite the original app taking 15 years to build, our timeframe was, understandably, much shorter. I implemented a usage data monitoring application as a crucial piece to our successful starting strategy. For the first time, we could gather in-depth insights into how our users interacted with our app in real time. We accurately mapped user workflows, pinpointed which features were most utilized, and importantly, identified underperforming areas.</p>
-	      		<p>This tracking enabled us to apply the Pareto Principle &mdash; 20% of features drove 80% of user engagement. However, we recognized that data alone couldn't paint the full picture. It could signal where problems lay but not why they existed. Therefore, we complemented our quantitative analysis with qualitative research to delve deeper into user behaviors and needs.</p>
+	      		<p>This tracking enabled us to apply the Pareto Principle: 20% of features drove 80% of user engagement. However, we recognized that data alone couldn't paint the full picture. It could signal where problems lay but not why they existed. Therefore, we complemented our quantitative analysis with qualitative research to delve deeper into user behaviors and needs.</p>
 	      	<figure>
 	      		<img src="images/Compliance_Features_Clicks.png" alt="">
 	      		<figcaption><strong>Top 9%</strong> (14 of 321 features)</figcaption>
@@ -80,7 +80,17 @@
 			<p class="colXs12">Armed with these insights, I engaged stakeholders and the wider company in setting a roadmap for feature development. This process wasn't just about deciding what to build but understanding our users at a fundamental level, ensuring that every feature we decided to include or enhance was rooted in real user needs and behaviors. As a result, our redesign efforts were deeply informed by a blend of data-driven and user-centric research, ensuring that we were not just creating a new version of the app but one that was finely tuned to the demands and workflows of our users.</p>
 					<img src="images/Compliance-J2BD.png" alt="">
 				</section>
-				<section class="row success">
+		<section class="row">	
+            <h3 class="colXs12">Key decisions</h3>
+            <ul>
+                <li><b>Rebuild what mattered first. </b>Usage data showed 14 of 321 features drove most engagement, so those set the launch scope.</li>
+                <li><b>Look across days, not one day at a time. </b> Multi-day analysis and more powerful filtering helped analysts spot patterns over time and cut the false positives they reviewed.</li>
+                <li> <b> Add pattern and practice alerts. </b>These surface repeated behavior that single-day alerts miss, so analysts don't mark something as fine that needed more review.</li>
+                <li> <b>Summarize before the detail. </b> A new dashboard with summary charts of alerts and accounts gave analysts the big picture before they dug into individual alerts.</li>
+                <li> <b>Make the most powerful tool usable.</b> We rebuilt the Market Visualizer around task-test findings. Usage grew from 32% to 91% of platform visitors.</li>
+            </ul>
+        </section>
+        <section class="row success">
       		<h3 class="colXs12">End-to-End Success</h3>
       		<p class="colXs12">I steered our teams through a comprehensive redesign process, centered around reimagining the application&rsquo;s job flows. This involved creating prototypes and conducting task tests to validate our designs. That we designed with and not for our users. This phase was highly collaborative, involving key stakeholders and at least one tech lead from the outset to ensure that our plans were grounded in technical feasibility and aligned with business goals.</p>
       	</section>
@@ -91,7 +101,7 @@
 								<li><strong>7/7</strong> participants found the bubble chart from the scatterplot</li>
 								<li><strong>6/7</strong> understood that the size of the bubble represented account volume</li>
 								<li><strong>5/7</strong> understood the &ldquo;Bubble Size By:&rdquo; toggle</li>
-							</ul>
+					</ul>
       			</div>
                 <div class="questions">
       			<figure class="colXs12 colSm6 colLg3">
