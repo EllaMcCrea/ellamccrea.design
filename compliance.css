@@ -243,3 +243,7 @@ Version: 4.05.2023;
     background-size: calc(100vw + 120px), cover;
   }
 }
+/* Key decisions list */
+.decisions { list-style: disc; padding-left: calc(15px + 1.2em); padding-right: 15px; }
+.decisions li { margin-bottom: 0.5em; }
+.decisions li::marker { color: currentColor; }
