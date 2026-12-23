@@ -15,7 +15,8 @@ Version: 4.05.2023;
 --------------------------------------------------------------*/
 .compliance .hero {
   background-image: url("images/Compliance-Hero.png"), linear-gradient(-45deg, #b4deff, #5849ff);
-  background-position: calc(50% + 3vw) calc(100% + 7vw), center center;
+  /* front mock ends 8.34% of the image width above its bottom; push it down so it meets the hero edge */
+  background-position: calc(50% + 3vw) calc(100% + 8.35vw + 1px), center center;
   background-size: 100vw, cover;
   background-repeat: no-repeat;
   height: 622px;
@@ -90,6 +91,35 @@ Version: 4.05.2023;
   margin-bottom: 6px;
 }
 .research figure img { width: 150px; }
+
+/* Big stat in the research text column */
+.research li.stat { line-height: 20px; }
+.research .big { display: block; font-size: 56px; line-height: 1; font-weight: 800; color: #3F55FA; margin: 22px 0 6px; }
+/* Rating scales (built in HTML/CSS) */
+/* Both scales sit at the bottom of equal-height figures, so they line up whatever the caption length */
+@media screen and (min-width: 992px) {
+  .research .questions:has(.scale) { display: flex; }
+  .research .questions:has(.scale) figure { display: flex; flex-direction: column; flex-wrap: nowrap; width: 50%; }
+  .research .questions .scale { margin-top: auto; }
+}
+@media screen and (min-width: 481px) and (max-width: 767px) {
+  .research .questions:has(.scale) figure { flex-direction: column; flex-wrap: nowrap; }
+  .research .questions .scale { margin-top: auto; }
+}
+.research .scale { position: relative; width: 230px; padding-top: 4px; }
+.research .scale .ends { display: flex; justify-content: space-between; font-size: 13px; color: #96A5C2; margin-bottom: 26px; }
+.research .scale ol { position: relative; display: flex; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.research .scale li { flex: 1; height: 38px; margin: 0; display: flex; align-items: center; justify-content: center; border: 1px solid #C9D1E0; border-radius: 3px; color: #96A5C2; font-size: 16px; line-height: 1; }
+.research .scale li.pick { background: #3F55FA; border-color: #3F55FA; color: #fff; font-weight: 700; }
+.research .scale { margin-bottom: 30px; }   /* same room under every scale (holds the note), so their boxes line up */
+.research .scale .note { position: absolute; top: 100%; left: 0; margin: 10px 0 0; font-size: 13px; color: #3F55FA; font-weight: 700; }
+.research .scale .avg { position: absolute; top: -22px; bottom: -6px; left: calc((100% - (var(--n, 5) - 1) * var(--g, 8px)) / var(--n, 5) * (var(--v) - 0.5) + var(--g, 8px) * (var(--v) - 1)); width: 0; border-left: 2px dotted #3F55FA; font-size: 13px; color: #3F55FA; }
+.research .scale .avg span { position: absolute; right: 5px; top: -2px; line-height: 1; white-space: nowrap; }
+/* Line version: numbers on a thin line instead of boxes (used for the 7-point scale) */
+.research .scale.line ol { --g: 0px; gap: 0; }
+.research .scale.line ol::before { content: ""; position: absolute; top: 9px; left: calc(100% / var(--n, 5) / 2); right: calc(100% / var(--n, 5) / 2); border-top: 1px solid #C9D1E0; }
+.research .scale.line li { position: relative; border: 0; border-radius: 0; align-items: flex-end; padding-bottom: 4px; font-size: 14px; }
+.research .scale.line li::before { content: ""; position: absolute; top: 6px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #fff; border: 1px solid #C9D1E0; box-sizing: border-box; }
 
 .compliance .last {
   background: #0a1239;
@@ -168,7 +198,7 @@ Version: 4.05.2023;
 @media screen and (min-width:1200px) {
   .research .colLg3:first-of-type { margin-left: 50px; }
   .compliance .hero {
-    background-position: calc(50% + 34px) calc(100% + 90px), center center;
+    background-position: calc(50% + 34px) calc(100% + 105px), center center;
     background-size: 1250px, cover;
   }
 }
@@ -199,7 +229,7 @@ Version: 4.05.2023;
   .compliance .hero {
     height: 450px;
     background-size: contain, cover;
-    background-position: calc(50% - 5px) calc(100% + 1px), center center;        
+    background-position: calc(50% - 5px) calc(100% + 8.35vw + 1px), center center;        
   }
   .compliance h1.headerLine {
     bottom: -280px;
@@ -241,9 +271,18 @@ Version: 4.05.2023;
 @media screen and (max-width: 360px) {
   .compliance .hero {
     background-size: calc(100vw + 120px), cover;
+    background-position: calc(50% - 5px) calc(100% + 8.35vw + 11px), center center;
   }
 }
 /* Key decisions list */
 .decisions { list-style: disc; padding-left: calc(15px + 1.2em); padding-right: 15px; }
 .decisions li { margin-bottom: 0.5em; }
 .decisions li::marker { color: currentColor; }
+
+/* Research row at desktop: text takes 4 columns, the two scales share the other 8 (kept last so it wins) */
+@media screen and (min-width: 1200px) {
+  /* text takes 4 columns, the two scales share the other 8 */
+  .research .questions:has(.scale) { float: right; width: 66.666%; justify-content: space-between; }
+  .research .questions:has(.scale) figure { width: 46%; }
+  .research .questions:has(.scale) .scale { width: 100%; max-width: 280px; }
+}

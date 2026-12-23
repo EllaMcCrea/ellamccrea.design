@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta name="robots" content="noindex, nofollow">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title> Ella McCrea Portfolio</title>
+        <link rel="icon" href="images/favicon.ico">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="compliance.css">
+        <link rel="stylesheet" href="marketVisualizer.css">
+        <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,800;1,400;1,600&display=swap" rel="stylesheet">
+    </head>
+    <body class="compliance mktvis">
+      <section class="containerFluid nav-container">
+        <nav class="website-heading">
+            <h1 id="website-heading"><a href="index.html">Ella McCrea</a></h1>
+            <ul class="listStyleNone">
+                <li><a href="..">Work</a></li>
+                <li><a href="images/EllaMcCrea-Resume.pdf" target="_blank">Resume</a></li>
+                <li><a href="mailto:lisafrank66@gmail.com?subject=I%20visited%20your%20website">Contact</a></li>
+            </ul>
+        </nav>
+      </section>
+
+      <div class="hero containerFluid">
+        <section class="row textCenter">
+          <h1 class="headerLine"><span class="left">Market </span><span class="right">Visualizer</span></h1>
+        </section>
+      </div>
+
+      <main class="container">
+        <section class="row background">
+          <h2 class="colXs12 colMd10 colMdOffset1">Project Background</h2>
+          <p class="colXs12 colMd10 colMdOffset1">Compliance officers review thousands of trade surveillance alerts, and the hardest ones need context: what were the market and the account's peers doing at each step of its order lifecycle (every order, replace, cancel, etc.)? Market Visualizer was built to answer that, showing the benefit, market impact, and possible intent to manipulate at a glance.</p>
+          <p class="colXs12 colMd10 colMdOffset1">Sales saw it as a differentiator.</p>
+        </section>
+
+        <section class="row text-center goal">
+          <h3 class="colXs12 colMd8 colMdOffset2">The Challenge:</h3>
+          <p class="colXs12 colMd8 colMdOffset2 lg">How might we show officers the full story behind an alert, clearly enough to trust at a glance?</p>
+        </section>
+
+        <section class="row problem">
+          <h2 class="colXs12">The Problem</h2>
+          <p class="colXs12">But only 32% of users had ever opened it, 3 of our top 13 accounts went four straight weeks without touching it, and every feature ranked in the bottom quarter of Pendo's usage benchmarks. To find out why, I combined usage data with interviews and input from the trainers who onboarded clients and the engineers who built the original chart.</p>
+          <p class="colXs12">The answer was consistent. Officers couldn't see the full chain of events behind an alert, so they didn't trust the chart, and they went back to the table view they'd always used.</p>
+          <div class="colXs12 oldStory">
+            <img class="oldCharts" src="images/MarketVis-OldCharts.png" alt="The old visualizer: overlapping volume bubbles over the price chart, and its crowded toolbar of unlabeled toggles, color coded by how often each was clicked">
+            <div class="quote">
+              <svg xmlns="http://www.w3.org/2000/svg" width="61" height="47" viewBox="0 0 61 47" class="color-quote">
+                <path transform="translate(-770 -2272)" d="M795.691406,2272 L784.487305,2296.6211 L792.881947,2296.6211 L792.881947,2318.28998 L770,2318.28998 L770,2300.26074 L786.903138,2272 L795.691406,2272 Z M830.691406,2272 L819.487305,2296.6211 L827.881947,2296.6211 L827.881947,2318.28998 L805,2318.28998 L805,2300.26074 L821.903138,2272 L830.691406,2272 Z" fill-rule="evenodd" fill="currentColor"/>
+              </svg>
+              <blockquote>Each one's like a little paint brush stroke of a picture... (currently) the paint brush stroke shows me something <strong><em>but really doesn't show me anything.</em></strong></blockquote>
+            </div>
+          </div>
+        </section>
+
+        <section class="row">
+          <h3 class="colXs12">Key Decisions</h3>
+
+          <div class="colXs12 decision split textFirst">
+            <div>
+              <h4>Trust over speed, <span class="accent">without giving up speed</span></h4>
+              <p>The old chart showed every data point, but it was painfully slow, and the rebuild had to handle millions of market ticks. Engineering proposed sampling, the standard fix. But in surveillance, a sampled chart isn't just less detailed. Sampling can make a normal fill look suspicious, or hide the move that proves spoofing.</p>
+              <p>Order events are evidence, so they're never sampled. Market data is context, so smart zoom reveals every tick as you zoom in. The result: 10x more data, without hiding the moments that matter.</p>
+            </div>
+            <figure>
+              <img src="images/MarketVis-SmartZoom.gif" alt="10x more data per chart. Order events are evidence and never sampled; market data is context and sampled only until you zoom in. The animation zooms from a 90-minute sampled view, where a buy fill looks outside the market, down to every tick, where it filled at the bid.">
+            </figure>
+          </div>
+
+          <div class="colXs12 decision split even">
+            <figure class="wholeCase">
+              <svg class="caseChart" viewBox="0 0 684 250" role="img" aria-label="Five days of ACHR prices with a news swimlane; the earnings release lines up with Thursday's jump"><line class="grid" x1="56.0" y1="22" x2="56.0" y2="216"/><line class="grid" x1="177.6" y1="22" x2="177.6" y2="216"/><line class="grid" x1="299.2" y1="22" x2="299.2" y2="216"/><line class="grid" x1="420.8" y1="22" x2="420.8" y2="216"/><line class="grid" x1="542.4" y1="22" x2="542.4" y2="216"/><line class="grid" x1="664.0" y1="22" x2="664.0" y2="216"/><text class="axis" x="116.8" y="238" text-anchor="middle">Mon</text><text class="axis" x="238.4" y="238" text-anchor="middle">Tue</text><text class="axis" x="360.0" y="238" text-anchor="middle">Wed</text><text class="axis" x="481.6" y="238" text-anchor="middle">Thu</text><text class="axis" x="603.2" y="238" text-anchor="middle">Fri</text><text class="axis" x="46" y="144.4" text-anchor="end">5.00</text><text class="axis" x="46" y="107.4" text-anchor="end">5.25</text><text class="axis" x="46" y="70.4" text-anchor="end">5.50</text><text class="axis" x="46" y="33.4" text-anchor="end">5.75</text><path class="price" d="M56.0 131.7 L59.1 129.4 L62.1 130.7 L65.2 132.3 L68.2 131.7 L71.3 128.6 L74.3 127.9 L77.4 130.0 L80.4 131.3 L83.5 131.4 L86.6 129.7 L89.6 129.7 L92.7 130.3 L95.7 130.7 L98.8 130.4 L101.8 131.7 L104.9 131.7 L107.9 131.2 L111.0 128.3 L114.1 128.4 L117.1 126.7 L120.2 128.5 L123.2 127.0 L126.3 126.7 L129.3 127.7 L132.4 127.7 L135.4 126.1 L138.5 126.7 L141.5 124.9 L144.6 122.3 L147.7 119.5 L150.7 116.7 L153.8 118.9 L156.8 118.4 L159.9 119.6 L162.9 118.0 L166.0 117.9 L169.0 117.5 L172.1 116.7 L175.2 117.8 L178.2 117.7 L181.3 118.9 L184.3 115.4 L187.4 116.2 L190.4 116.2 L193.5 119.3 L196.5 121.9 L199.6 123.3 L202.7 122.0 L205.7 120.6 L208.8 120.2 L211.8 121.3 L214.9 118.1 L217.9 119.9 L221.0 121.4 L224.0 120.6 L227.1 122.3 L230.2 121.9 L233.2 120.2 L236.3 120.3 L239.3 119.6 L242.4 119.6 L245.4 120.8 L248.5 126.3 L251.5 128.4 L254.6 128.4 L257.6 131.2 L260.7 132.2 L263.8 131.8 L266.8 129.5 L269.9 131.8 L272.9 132.7 L276.0 132.3 L279.0 131.3 L282.1 133.7 L285.1 130.4 L288.2 131.8 L291.3 129.9 L294.3 130.2 L297.4 129.5 L300.4 126.6 L303.5 125.3 L306.5 125.1 L309.6 126.9 L312.6 128.0 L315.7 130.5 L318.8 126.9 L321.8 129.6 L324.9 134.1 L327.9 131.2 L331.0 128.9 L334.0 129.6 L337.1 128.1 L340.1 129.5 L343.2 130.5 L346.3 129.6 L349.3 128.9 L352.4 129.7 L355.4 126.8 L358.5 125.5 L361.5 125.3 L364.6 127.3 L367.6 127.1 L370.7 127.6 L373.7 127.8 L376.8 126.4 L379.9 127.4 L382.9 126.9 L386.0 125.5 L389.0 124.9 L392.1 120.8 L395.1 123.9 L398.2 124.0 L401.2 126.1 L404.3 126.2 L407.4 121.8 L410.4 124.7 L413.5 125.2 L416.5 124.1 L419.6 124.0 L422.6 122.4 L425.7 125.1 L428.7 123.4 L431.8 125.1 L434.9 127.2 L437.9 126.3 L441.0 125.4 L444.0 126.7 L447.1 128.2 L450.1 128.5 L453.2 128.5 L456.2 128.8 L459.3 130.6 L462.4 134.7 L465.4 132.4 L468.5 132.0 L471.5 134.2 L474.6 137.0 L477.6 138.1 L480.7 138.8 L483.7 142.6 L486.8 140.0 L489.8 139.3 L492.9 139.8 L496.0 139.1 L499.0 131.3 L502.1 122.1 L505.1 114.6 L508.2 105.2 L511.2 95.4 L514.3 95.6 L517.3 95.9 L520.4 97.1 L523.5 97.1 L526.5 97.9 L529.6 97.5 L532.6 96.6 L535.7 95.2 L538.7 96.8 L541.8 94.5 L544.8 94.7 L547.9 94.5 L551.0 95.0 L554.0 98.1 L557.1 97.3 L560.1 100.0 L563.2 97.6 L566.2 97.1 L569.3 94.0 L572.3 92.5 L575.4 90.9 L578.5 88.1 L581.5 87.8 L584.6 84.8 L587.6 84.8 L590.7 84.0 L593.7 85.0 L596.8 83.7 L599.8 82.3 L602.9 82.9 L605.9 84.9 L609.0 84.7 L612.1 83.7 L615.1 83.7 L618.2 85.1 L621.2 86.1 L624.3 86.3 L627.3 90.6 L630.4 91.3 L633.4 88.4 L636.5 90.3 L639.6 90.4 L642.6 87.1 L645.7 85.6 L648.7 83.7 L651.8 83.6 L654.8 85.7 L657.9 80.4 L660.9 79.6 L664.0 79.0"/><text class="lane" x="16" y="192">NEWS</text><line class="laneLine" x1="56" y1="188" x2="664" y2="188"/><line class="drop n1" x1="129.0" y1="132.7" x2="129.0" y2="179"/><rect class="n1" x="121.0" y="180" width="16" height="16" rx="4"/><line class="drop n2" x1="262.7" y1="138.2" x2="262.7" y2="179"/><rect class="n2" x="254.7" y="180" width="16" height="16" rx="4"/><line class="drop n3" x1="501.1" y1="137.3" x2="501.1" y2="179"/><rect class="n3" x="493.1" y="180" width="16" height="16" rx="4"/><line class="drop n4" x1="578.9" y1="94.1" x2="578.9" y2="179"/><rect class="n4" x="570.9" y="180" width="16" height="16" rx="4"/></svg>
+              <ul class="newsList listStyleNone">
+                <li><span class="swatch n1"></span><span>Archer Aviation Is Maintained at Overweight by Cantor Fitzgerald</span><span class="day">Mon</span></li>
+                <li><span class="swatch n2"></span><span>Archer Aviation: Midnight Is Now in the Final Phase of Its Certification Program</span><span class="day">Tue</span></li>
+                <li><span class="swatch n3"></span><span>Press Release: Archer Announces Fourth Quarter and Full Year Results</span><span class="day">Thu</span></li>
+                <li><span class="swatch n4"></span><span>Archer Aviation Files 8K: Operations And Financial Condition</span><span class="day">Fri</span></li>
+              </ul>
+            </figure>
+            <div>
+              <h4>See the whole case, <span class="accent">not just the day</span></h4>
+              <p>Manipulation can play out in nanoseconds or stretch across days. An insider dealing case can span weeks, from the first suspicious trade to the news that moves the price. Officers can now look across multiple days, which took significant backend and API changes, and alert and news swimlanes sit right on the chart, so they can see whether news explains a move before they escalate it.</p>
+            </div>
+          </div>
+
+          <div class="colXs12 decision split even">
+            <figure>
+              <img class="framed" src="images/MarketVis-SelectedOrder.png" alt="A selected sell order with its lifecycle in the side panel and a menu to open it in other tools">
+              <figcaption>Selected order lifecycle, one click from the Viewer and Time &amp; Sales.</figcaption>
+            </figure>
+            <div>
+              <h4>Drill down, <span class="accent">then take it anywhere</span></h4>
+              <p>Officers told us they'd leave the chart for the table view the moment they needed details, so we brought the details to the chart. Click any order event to see its full lifecycle, then open it in the Viewer or Time &amp; Sales with that order already highlighted. Officers never lose their place mid-investigation.</p>
+            </div>
+          </div>
+
+          <div class="colXs12 decision split even textFirst">
+            <div>
+              <h4>Cut what doesn&rsquo;t work</h4>
+              <p>The founders loved the original bubble-in-bubble view of volume, but in testing, users couldn't read it. I brought the results back to them and they agreed to cut it. A cumulative volume chart and a quantity heat map (marker opacity mapped to volume) took its place.</p>
+            </div>
+            <figure>
+              <img class="framed" src="images/MarketVis-DepthLevels.png" alt="The rebuilt chart with account and market depth levels and cumulative volume below the price chart">
+              <figcaption>Below account and market depth levels</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="row research">
+          <h3 class="colXs12">Putting it in front of officers</h3>
+          <p class="colXs12">Before launch, we tested the new chart with the people it was built for.</p>
+          <div class="colXs12 colSm6 colMd4 colLg5">
+            <p>8 moderated task sessions with 5 clients (heavy and light users) and 3 non-clients:</p>
+            <ul class="listStyleNone">
+              <li><strong>8/8</strong> understood which shape meant which order activity</li>
+              <li><strong>7/8</strong> missed overlapping fills at first, but <strong>6/7</strong> figured them out after one click</li>
+            </ul>
+          </div>
+          <div class="questions">
+            <figure class="colXs12 colSm6 colLg3">
+              <figcaption>Compared to what you currently use, <em>how efficient was the visualizer we reviewed today?</em></figcaption>
+              <img src="images/Compliance-efficient.png" alt="Average efficiency rating of 2.67 out of 3">
+            </figure>
+            <figure class="colXs12 colSm6 colLg3">
+              <figcaption>Compared to what you currently use, <em>how easy was the visualizer we reviewed today?</em></figcaption>
+              <img src="images/Compliance-easy.png" alt="Average ease rating of 2.8 out of 3">
+            </figure>
+          </div>
+          <p class="colXs12 followup">Testing also caught what was missing. We added the Order ID and Related ID to the blotter, and matched the chart's interactions to the side panel, so officers who still prefer tables can move between the two views without friction.</p>
+          <div class="colXs12 beforeAfter">
+            <figure class="proto">
+              <video class="framed" autoplay muted loop playsinline poster="images/Compliance_Video_Poster.png" preload="auto">
+                <source src="images/Compliance-Video1.mp4" type="video/mp4" />
+              </video>
+              <figcaption>Early test prototype</figcaption>
+            </figure>
+            <figure class="prod">
+              <img class="framed" src="images/MarketVis-Production.png" alt="The Market Visualizer in production: a layering alert on UPWK with order lifecycles, best bid and offer, market depth below, and account filters in the side panel">
+              <figcaption>In Production</figcaption>
+            </figure>
+          </div>
+        </section>
+      </main>
+
+      <section class="containerFluid last">
+        <div class="row destination">
+          <h3 class="headerLine"><span class="left">The</span><span class="right">Destination</span></h3>
+          <div class="colXs10 colSm6">
+            <ul class="statistics listStyleNone flex">
+              <li><span class="lg"><strong>#1</strong></span><br/>investigation tool in the suite</li>
+              <li><span class="lg"><strong>91</strong>%</span><br/>adoption from 32%</li>
+              <li><span class="lg"><strong>10</strong>x</span><br/>more data, millions of market ticks</li>
+            </ul>
+            <p class="training">Training went from a one-hour session with Customer Success to a short video.</p>
+          </div>
+          <img class="colXs6 colXsOffset3 colSm4 colSmOffset1 transparent" src="images/MarketVis-Destination.png" alt="">
+        </div>
+      </section>
+
+      <footer class="containerFluid">
+        <section class="row">
+          <div class="colXs12 text-center"><small class="text-center">2026 <a href="index.html">Ella McCrea</a></small></div>
+        </section>
+      </footer>
+    </body>
+</html>

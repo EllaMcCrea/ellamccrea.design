@@ -1,0 +1,105 @@
+/*
+Project: Ella McCrea Portfolio Website;
+Description: Subpage css for Market Visualizer. Loads after compliance.css and reuses its hero, research, and destination styles.
+*/
+
+/* Images swapped in for the Trade Surveillance ones */
+.mktvis .hero {
+  background-image: url("images/MarketVis-Hero.png"), linear-gradient(-45deg, #b4deff, #5849ff);
+  /* This image fills its canvas edge to edge, so it sits a little smaller and lower to line up with the Trade Surveillance hero */
+  background-position: 54.5% calc(100% + 12.43vw + 1px), center center;
+  background-size: 94.5vw, cover;
+}
+@media screen and (min-width:1200px) {
+  .mktvis .hero {
+    background-position: 50% calc(100% + 156px), center center;
+    background-size: 1181px, cover;
+  }
+}
+@media screen and (max-width: 767px) {
+  .mktvis .hero {
+    background-size: contain, cover;
+    background-position: 50% calc(100% + 13.16vw + 1px), center center;
+  }
+}
+.mktvis .last {
+  background-image: url("images/MarketVis-Destination.png"), url("images/Compliance-EventusBG.png");
+  background-size: 46%, cover;
+}
+
+/* Shared */
+.mktvis figure { margin: 0; }
+.mktvis img.framed,
+.mktvis video.framed {
+  width: 100%;
+  border: 10px solid #fff;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(11, 18, 57, .10), 0 3px 10px rgba(11, 18, 57, .05);
+}
+
+/* Text beside an image */
+.mktvis .split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-gap: 40px;
+  align-items: center;
+}
+.mktvis .split.textFirst { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.mktvis .split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+/* The Problem: old charts with the officer quote in their open corner */
+.mktvis .oldStory { position: relative; margin-top: 40px; }
+.mktvis .oldStory .oldCharts { display: block; width: 100%; }
+.mktvis .oldStory .quote { position: absolute; top: 4.7%; left: 60%; width: 40%; padding: 0; }
+.mktvis .oldStory .color-quote { display: block; margin: 0 auto 36px; }
+.mktvis .oldStory .color-quote path { fill: #3F55FA; }
+.mktvis .oldStory .color-quote + blockquote { margin-top: 0; }
+
+/* Decisions */
+.mktvis .decision { padding: 50px 15px; }
+.mktvis .decision h4 { color: #0B1239; margin: 0 0 14px; }
+.mktvis .decision h4 em, .mktvis .decision h4 .accent { color: #3F55FA; }
+.mktvis .decision figcaption { margin: 0 0 14px; }
+.mktvis .decision img + figcaption { margin: 20px 0 0; text-align: left; }
+
+/* See the whole case: chart and news list built in code, CDL colors */
+.mktvis .wholeCase .caseChart { display: block; width: 100%; height: auto; margin-bottom: 8px; }
+.mktvis .caseChart .grid, .mktvis .caseChart .laneLine { stroke: #DEDEDE; }
+.mktvis .caseChart .laneLine { stroke-width: 2; }
+.mktvis .caseChart .axis { font-size: 12px; fill: #96A5C2; }
+.mktvis .caseChart .lane { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #96A5C2; }
+.mktvis .caseChart .price { fill: none; stroke: #3F55FA; stroke-width: 2.4; stroke-linejoin: round; }
+.mktvis .caseChart .drop { stroke-width: 1.5; stroke-dasharray: 3 3; opacity: .8; }
+.mktvis .newsList li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid #DEDEDE; font-size: 14px; line-height: 20px; color: #1B314B; }
+.mktvis .newsList li:last-child { border-bottom: 0; }
+.mktvis .newsList .swatch { flex: none; width: 12px; height: 12px; border-radius: 3px; margin-top: 4px; }
+.mktvis .newsList .day { margin-left: auto; padding-left: 12px; font-size: 12px; color: #96A5C2; }
+.mktvis .n1 { fill: #202D87; stroke: #202D87; background: #202D87; }
+.mktvis .n2 { fill: #279FFB; stroke: #279FFB; background: #279FFB; }
+.mktvis .n3 { fill: #AA165B; stroke: #AA165B; background: #AA165B; }
+.mktvis .n4 { fill: #FA9232; stroke: #FA9232; background: #FA9232; }
+.mktvis .caseChart rect { stroke: none; }
+
+.mktvis .research .followup { clear: both; margin-top: 20px; }
+
+/* Testing: early prototype video under the production screenshot (layout like Compliance's .graphics.layered) */
+.mktvis .beforeAfter { position: relative; clear: both; margin-top: 50px; padding-bottom: 20px; }
+.mktvis .beforeAfter .proto { width: 50%; margin-left: -4%; padding-top: 9%; }
+.mktvis .beforeAfter .prod { position: absolute; top: 0; right: 15px; width: 56%; z-index: 1; }
+.mktvis .beforeAfter video.framed { display: block; width: 100%; }
+.mktvis .research .beforeAfter figcaption { margin: 20px 0 0; text-align: left; font-weight: 400; }
+.mktvis .research .beforeAfter .prod figcaption { text-align: right; }
+
+@media screen and (max-width: 991px) {
+  .mktvis .oldStory .quote { position: static; width: auto; padding: 36px 0 0; }
+}
+
+/* Mobile */
+@media screen and (max-width: 767px) {
+  .mktvis .beforeAfter .proto, .mktvis .beforeAfter .prod { position: static; width: 100%; margin-left: 0; padding-top: 0; }
+  .mktvis .beforeAfter .prod { margin-top: 30px; }
+  .mktvis .split,
+  .mktvis .split.textFirst,
+  .mktvis .split.even { grid-template-columns: 1fr; grid-gap: 24px; }
+  .mktvis .last { background-size: 90%, cover; }
+}

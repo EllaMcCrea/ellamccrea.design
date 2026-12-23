@@ -1250,7 +1250,7 @@ dt em::before {
 
 .portfolio-grid-basic .grid-item:hover, 
 .portfolio-grid-basic .grid-item:focus {
-  background-size: 112%;
+  background-size: 106%;   /* was 112%: a gentler zoom on hover */
 }
 
 .portfolio-grid-basic .grid-item img {
@@ -1283,10 +1283,52 @@ dt em::before {
   background-image: url(images/HEB.jpg);
 }
 .portfolio-grid-basic .grid-item#compliance {
-  background-image: url(images/Compliance.png);
+  background-image: url(images/Compliance-Tile.png);
+}
+.portfolio-grid-basic .grid-item#market-vis {
+  background-image: url(images/MarketVis-Tile.png);
+}
+.portfolio-grid-basic .grid-item#frank {
+  background-image: url(images/Frank-Tile.png);
 }
 
+/* Coming soon tile: no link; on hover a see-through gradient and label fade in */
+.portfolio-grid-basic .comingSoon { position: relative; cursor: default; }
+.portfolio-grid-basic .comingSoon::after {
+  content: "";
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(to bottom right, #584AFF, #7E89FF, #9FCEFF);   /* same gradient and multiply blend as .gradient-overlay (the password tile) */
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease-in-out;
+}
+.portfolio-grid-basic .comingSoon .comingSoonLabel {
+  position: absolute; top: 50%; left: 50%; z-index: 1;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px 10%;
+  border-radius: 0;
+  /* box behind the text: the same gradient as the tile overlay, darker and more opaque */
+  background: linear-gradient(to bottom right, rgba(28, 22, 140, .75), rgba(32, 45, 135, .75), rgba(37, 52, 155, .75));
+  text-align: center;
+  color: #fff;
+  font-size: 36px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity .3s ease-in-out;
+}
+.portfolio-grid-basic .comingSoon .comingSoonLabel small { display: block; margin: 10px auto 0; font-size: 18px; line-height: 26px; font-weight: 600; }
+.portfolio-grid-basic .comingSoon:hover::after { opacity: 1; }
+@media screen and (max-width: 600px) {
+  .portfolio-grid-basic .comingSoon .comingSoonLabel { font-size: 24px; padding: 14px 6%; }
+  .portfolio-grid-basic .comingSoon .comingSoonLabel small { margin-top: 6px; font-size: 13px; line-height: 18px; }
+}
+.portfolio-grid-basic .comingSoon:hover .comingSoonLabel { opacity: 1; }
+
 /* Password Protected Grid Styles */
+/* Compliance hover gradient is off for now (the tile no longer has the gradient-overlay class) */
 .portfolio-grid-basic .grid-item#compliance:after, .portfolio-grid-basic .passwordProtected .security {
   opacity: 0;
   transition: all .2s ease-in-out;
