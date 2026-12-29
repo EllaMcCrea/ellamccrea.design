@@ -294,9 +294,15 @@ Version: 4.05.2023;
 /* Closing video: never wider than the screen, always centered */
 .compliance .video video { display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto; }
 
-/* Destination stats on single column (shared with the Market Visualizer page): stacked and centered */
+/* Destination stats, one layout for Compliance and Market Visualizer:
+   three equal columns with a gap; on single column, stacked in a block that is centered with its text left-aligned */
+.compliance .last .statistics { display: grid; grid-template-columns: repeat(3, minmax(min-content, 1fr)); column-gap: 40px; width: 100%; }
+.compliance .last .statistics li:nth-child(n) { max-width: none; }
+.compliance .last .statistics .lg { white-space: nowrap; }   /* keeps a big number like "2 years" on one line */
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .compliance .last .statistics { column-gap: 24px; }
+}
 @media screen and (max-width: 767px) {
   .compliance .last .colXs10 { width: 100%; }
-  .compliance .last .statistics { display: grid; grid-template-columns: 1fr; row-gap: 20px; width: 100%; text-align: center; }
-  .compliance .last .statistics li:nth-child(n) { max-width: none; }
+  .compliance .last .statistics { grid-template-columns: 1fr; row-gap: 20px; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; text-align: left; }
 }
