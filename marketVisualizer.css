@@ -18,9 +18,19 @@ Description: Subpage css for Market Visualizer. Loads after compliance.css and r
 }
 @media screen and (max-width: 767px) {
   .mktvis .hero {
-    background-size: contain, cover;
+    /* the mocks reach 44.13% of the image width above the front mock's bottom edge; add a little room on top */
+    height: calc(44.13vw + 30px);
+    background-size: 100vw, cover;
     background-position: 50% calc(100% + 13.16vw + 1px), center center;
   }
+  /* keep the headline overlapping the mocks by the same amount as before, now that the hero height follows its width */
+  .mktvis .hero h1.headerLine { bottom: calc(140px - 44.13vw); }
+}
+@media screen and (max-width: 599px) {
+  .mktvis .hero h1.headerLine { bottom: calc(60px - 44.13vw); }
+}
+@media screen and (max-width: 480px) {
+  .mktvis .hero h1.headerLine { bottom: calc(30px - 44.13vw); }
 }
 .mktvis .last {
   background-image: url("images/MarketVis-Destination.png"), url("images/Compliance-EventusBG.png");
@@ -112,11 +122,13 @@ Description: Subpage css for Market Visualizer. Loads after compliance.css and r
   .mktvis .split,
   .mktvis .split.textFirst,
   .mktvis .split.even { grid-template-columns: 1fr; grid-gap: 24px; }
-  /* single column: text always comes before its image, and a rule (same as the footer's) separates each decision */
+  /* single column: text always comes before its image, and a light rule (same #DEDEDE as the news list lines) separates each decision */
   .mktvis .split > div { order: 1; }
   .mktvis .split > figure { order: 2; }
-  .mktvis .decision { border-bottom: 2px solid #AEA199; }
-  .mktvis .last { background-size: 90%, cover; }
+  .mktvis .decision { border-bottom: 1px solid #DEDEDE; }
+  .mktvis .last { background-size: 90%, cover; background-position: 100% 100%, center; }
+  /* the hidden spacer image reserves the tablet's spot under the text, at the same size as the background */
+  .mktvis .last img.transparent { width: 90%; margin-left: 10%; float: none; display: block; padding: 0; }
 }
 @media screen and (max-width: 420px) {
   .mktvis .last .statistics { grid-template-columns: 1fr; row-gap: 20px; }

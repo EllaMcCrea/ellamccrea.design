@@ -227,12 +227,14 @@ Version: 4.05.2023;
 }
 @media screen and (max-width: 767px) {
   .compliance .hero {
-    height: 450px;
-    background-size: contain, cover;
+    /* height follows the image width (the mocks reach 42.27% of the width above the front mock's bottom), plus 30px on top */
+    height: calc(42.27vw + 30px);
+    background-size: 100vw, cover;
     background-position: calc(50% - 5px) calc(100% + 8.35vw + 1px), center center;        
   }
+  /* headline keeps the same overlap with the mocks as before */
   .compliance h1.headerLine {
-    bottom: -280px;
+    bottom: calc(140px - 42.27vw);
   }
   .icons.grid { grid-template-columns: repeat(2,1fr); }
 }
@@ -252,14 +254,14 @@ Version: 4.05.2023;
 
 @media screen and (max-width: 599px) {
   .compliance h1.headerLine {
-    bottom: -360px;
+    bottom: calc(60px - 42.27vw);
   }
   .strategy .grid figure { margin: 0; }
 }
 
 @media screen and (max-width:  480px) {
   .compliance h1.headerLine {
-    bottom: -390px;
+    bottom: calc(30px - 42.27vw);
   }
   .strategy .grid p:first-child, .strategy .grid figure { 
     grid-column: 1 / span 12;
@@ -272,7 +274,9 @@ Version: 4.05.2023;
   .compliance .hero {
     background-size: calc(100vw + 120px), cover;
     background-position: calc(50% - 5px) calc(100% + 8.35vw + 11px), center center;
+    height: calc(42.27vw + 81px);   /* image is 120px wider here, so the mocks are about 51px taller */
   }
+  .compliance h1.headerLine { bottom: calc(-21px - 42.27vw); }
 }
 /* Key decisions list */
 .decisions { list-style: disc; padding-left: calc(15px + 1.2em); padding-right: 15px; }
@@ -286,3 +290,6 @@ Version: 4.05.2023;
   .research .questions:has(.scale) figure { width: 46%; }
   .research .questions:has(.scale) .scale { width: 100%; max-width: 280px; }
 }
+
+/* Closing video: never wider than the screen, always centered */
+.compliance .video video { display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto; }
