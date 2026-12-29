@@ -130,6 +130,6 @@ Description: Subpage css for Market Visualizer. Loads after compliance.css and r
   /* the hidden spacer image reserves the tablet's spot under the text, at the same size as the background */
   .mktvis .last img.transparent { width: 90%; margin-left: 10%; float: none; display: block; padding: 0; }
 }
-@media screen and (max-width: 420px) {
+@media screen and (max-width: 599px) {
   .mktvis .last .statistics { grid-template-columns: 1fr; row-gap: 20px; }
 }
