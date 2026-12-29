@@ -112,6 +112,10 @@ Description: Subpage css for Market Visualizer. Loads after compliance.css and r
   .mktvis .split,
   .mktvis .split.textFirst,
   .mktvis .split.even { grid-template-columns: 1fr; grid-gap: 24px; }
+  /* single column: text always comes before its image, and a rule (same as the footer's) separates each decision */
+  .mktvis .split > div { order: 1; }
+  .mktvis .split > figure { order: 2; }
+  .mktvis .decision { border-bottom: 2px solid #AEA199; }
   .mktvis .last { background-size: 90%, cover; }
 }
 @media screen and (max-width: 420px) {
