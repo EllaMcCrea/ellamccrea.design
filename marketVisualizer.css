@@ -116,7 +116,8 @@ Description: Subpage css for Market Visualizer. Loads after compliance.css and r
 
 /* Mobile */
 @media screen and (max-width: 767px) {
-  .mktvis .last .statistics { column-gap: 20px; }
+  .mktvis .last .statistics { grid-template-columns: 1fr; row-gap: 20px; text-align: center; }
+  .mktvis .last .training { text-align: center; }
   .mktvis .beforeAfter .proto, .mktvis .beforeAfter .prod { position: static; width: 100%; margin-left: 0; padding-top: 0; }
   .mktvis .beforeAfter .prod { margin-top: 30px; }
   .mktvis .split,
@@ -129,7 +130,4 @@ Description: Subpage css for Market Visualizer. Loads after compliance.css and r
   .mktvis .last { background-size: 90%, cover; background-position: 100% 100%, center; }
   /* the hidden spacer image reserves the tablet's spot under the text, at the same size as the background */
   .mktvis .last img.transparent { width: 90%; margin-left: 10%; float: none; display: block; padding: 0; }
-}
-@media screen and (max-width: 599px) {
-  .mktvis .last .statistics { grid-template-columns: 1fr; row-gap: 20px; }
 }

@@ -294,12 +294,9 @@ Version: 4.05.2023;
 /* Closing video: never wider than the screen, always centered */
 .compliance .video video { display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto; }
 
-/* Destination stats on single column (shared with the Market Visualizer page): full width, three equal columns with a gap; stacked on small phones */
+/* Destination stats on single column (shared with the Market Visualizer page): stacked and centered */
 @media screen and (max-width: 767px) {
   .compliance .last .colXs10 { width: 100%; }
-  .compliance .last .statistics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; width: 100%; }
+  .compliance .last .statistics { display: grid; grid-template-columns: 1fr; row-gap: 20px; width: 100%; text-align: center; }
   .compliance .last .statistics li:nth-child(n) { max-width: none; }
-}
-@media screen and (max-width: 599px) {
-  .compliance .last .statistics { grid-template-columns: 1fr; row-gap: 20px; }
 }
